@@ -1,0 +1,44 @@
+{
+  "schema_version": "0.1",
+  "product_id": "eFPGA-G2-L",
+  "generation": 2,
+  "family": "L",
+  "status": "proposed",
+  "fabric": {
+    "rows": 128,
+    "columns": 128,
+    "luts_per_tile": 4,
+    "lut_inputs": 4,
+    "reference_lut_count": 65536
+  },
+  "routing": {
+    "topology": "directional-mesh",
+    "tracks_per_channel_target": 48,
+    "segment_lengths_target": [
+      1,
+      2,
+      4
+    ]
+  },
+  "resources": {
+    "bram_blocks_target": 128,
+    "dsp_blocks_target": 128
+  },
+  "research_targets": [
+    "static-configuration",
+    "logic-tile",
+    "routing",
+    "memory",
+    "dsp",
+    "advanced-routing"
+  ],
+  "host_interfaces_target": [
+    "local",
+    "AXI4-Lite",
+    "APB",
+    "Wishbone",
+    "stream",
+    "DMA"
+  ],
+  "note": "Illustrative unvalidated target; not a generated fabric, supported feature set or measured capacity."
+}

@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "eFPGA proposed research profile",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "product_id",
+    "generation",
+    "family",
+    "status",
+    "fabric",
+    "routing",
+    "resources",
+    "research_targets",
+    "host_interfaces_target",
+    "note"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "product_id": {
+      "type": "string",
+      "pattern": "^eFPGA-G[1-4]-[SML]$"
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "family": {
+      "enum": [
+        "S",
+        "M",
+        "L"
+      ]
+    },
+    "status": {
+      "const": "proposed"
+    },
+    "fabric": {
+      "type": "object",
+      "required": [
+        "rows",
+        "columns",
+        "luts_per_tile",
+        "lut_inputs",
+        "reference_lut_count"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rows": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "luts_per_tile": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lut_inputs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "reference_lut_count": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "routing": {
+      "type": "object",
+      "required": [
+        "topology",
+        "tracks_per_channel_target",
+        "segment_lengths_target"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "topology": {
+          "const": "directional-mesh"
+        },
+        "tracks_per_channel_target": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "segment_lengths_target": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "resources": {
+      "type": "object",
+      "required": [
+        "bram_blocks_target",
+        "dsp_blocks_target"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "bram_blocks_target": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dsp_blocks_target": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "research_targets": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "host_interfaces_target": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "local",
+          "AXI4-Lite",
+          "APB",
+          "Wishbone",
+          "stream",
+          "DMA"
+        ]
+      }
+    },
+    "note": {
+      "type": "string"
+    }
+  }
+}

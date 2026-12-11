@@ -1,0 +1,50 @@
+{
+  "status": "proposed-not-tested",
+  "generations": [
+    {
+      "generation": 1,
+      "core": 32,
+      "pro": 128,
+      "max": 256,
+      "priority_families": [
+        "S",
+        "M"
+      ],
+      "multi_fabric_target": false
+    },
+    {
+      "generation": 2,
+      "core": 64,
+      "pro": 256,
+      "max": 384,
+      "priority_families": [
+        "S",
+        "M",
+        "L"
+      ],
+      "multi_fabric_target": false
+    },
+    {
+      "generation": 3,
+      "core": 128,
+      "pro": 512,
+      "max": 768,
+      "priority_families": [
+        "M",
+        "L"
+      ],
+      "multi_fabric_target": false
+    },
+    {
+      "generation": 4,
+      "core": 256,
+      "pro": 1024,
+      "max": 1536,
+      "priority_families": [
+        "M",
+        "L"
+      ],
+      "multi_fabric_target": true
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Security contract and threat model (draft)
+
+Assets: fabric control, host memory, signing keys, workload confidentiality, availability. Threats: malformed or malicious bitstreams, stale images, unauthorized configuration, DMA escape, clock/reset abuse, denial of service, unsafe routing. Controls: bounded parser, signed manifests rooted in platform trust, authorized config path, version and revocation policy, fail-closed isolation, constrained DMA, watchdog and known-good recovery. Validate update interruption and invalid inputs, fault injection, privilege boundaries and information leakage. CRC only detects accidental corruption. No certified or production-secure implementation is included.

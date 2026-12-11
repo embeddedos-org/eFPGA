@@ -1,0 +1,3 @@
+# Security policy — draft
+
+Treat all external bitstreams as untrusted. The demo packet has a CRC for accidental corruption detection only; it does not authenticate the author. Never use the demo as a production update mechanism. Production designs require signature verification, key management, version policy, isolation, bounds checks, quiesce and rollback/recovery logic. Report suspected vulnerabilities privately to the organization through an approved channel; a designated security contact must be established before public release. Do not post keys or exploitable private details in public issues.

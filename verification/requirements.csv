@@ -1,0 +1,11 @@
+requirement_id,scope,requirement,evidence,status
+P-01,profile,12 unique official IDs,tests/test_starter.py,python-test
+P-02,profile,derived LUT count agrees with grid,tests/test_starter.py,python-test
+P-03,profile,invalid IDs and fields rejected,tests/test_starter.py,python-test
+B-01,demo packet,encode and decode 12-byte packet,tests/test_starter.py,python-test
+B-02,demo packet,corrupt or truncated packet rejected,tests/test_starter.py,python-test
+R-01,demo RTL,LUT truth table and registered mode,verification/unit/tb_demo_tile.sv,not-executed-here
+F-01,fabric,generated routing graph agrees with RTL,verification/integration/README.md,planned
+C-01,config,unauthorized configuration rejected,verification/security/README.md,planned
+I-01,host,reset and backpressure conformance,verification/integration/README.md,planned
+D-01,physical,process-specific signoff,physical-design/signoff/README.md,planned

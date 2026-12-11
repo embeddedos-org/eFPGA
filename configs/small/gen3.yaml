@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.1",
+  "product_id": "eFPGA-G3-S",
+  "generation": 3,
+  "family": "S",
+  "status": "proposed",
+  "fabric": {
+    "rows": 8,
+    "columns": 8,
+    "luts_per_tile": 4,
+    "lut_inputs": 4,
+    "reference_lut_count": 256
+  },
+  "routing": {
+    "topology": "directional-mesh",
+    "tracks_per_channel_target": 12,
+    "segment_lengths_target": [
+      1,
+      2,
+      4
+    ]
+  },
+  "resources": {
+    "bram_blocks_target": 4,
+    "dsp_blocks_target": 4
+  },
+  "research_targets": [
+    "static-configuration",
+    "logic-tile",
+    "routing",
+    "memory",
+    "dsp",
+    "advanced-routing",
+    "partial-reconfiguration",
+    "ai-operators"
+  ],
+  "host_interfaces_target": [
+    "local",
+    "AXI4-Lite",
+    "APB",
+    "Wishbone",
+    "stream"
+  ],
+  "note": "Illustrative unvalidated target; not a generated fabric, supported feature set or measured capacity."
+}

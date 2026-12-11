@@ -1,0 +1,6 @@
+digraph G {
+    graph [bgcolor="white", rankdir=TB, pad="0.25", nodesep="0.4", ranksep="0.6", labelloc=t, label="Proposed fail-closed configuration lifecycle", fontname="DejaVu Sans", fontsize=19];
+    node [shape=box, style="rounded,filled", fillcolor="#F4F6F8", color="#53657A", fontcolor="#183047", fontname="DejaVu Sans", fontsize=11, margin="0.18,0.12"];
+    edge [color="#64748B", fontcolor="#334155", fontname="DejaVu Sans", fontsize=10, arrowsize=0.7];
+    reset [label="RESET / ISOLATED",fillcolor="#FFF0D8"]; stage [label="STAGED\nBounded length and metadata"]; verify [label="VERIFIED\nIdentity + signature + policy"]; apply [label="APPLYING\nQuiesce and commit"]; ready [label="READY\nEnable approved endpoints",fillcolor="#DDF4EC"]; fail [label="ERROR / RECOVERY\nIsolate, record reason, known-good recovery",fillcolor="#FBE6E6"]; reset->stage->verify->apply->ready; stage->fail [label="invalid"]; verify->fail [label="reject"]; apply->fail [label="timeout / fault"]; fail->reset [label="authorized recovery"]; ready->reset [label="new update / reset"];
+    }

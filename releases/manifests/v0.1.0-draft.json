@@ -1,0 +1,22 @@
+{
+  "release": "0.1.0-draft",
+  "status": "local-design-scaffold-not-published",
+  "source_commit": null,
+  "architecture_revision": "0.1-draft",
+  "interface_revision": "0.1-draft",
+  "graph_sha256": null,
+  "license_status": "pending-owner-approval",
+  "artifact_status": "source-and-design-not-production-IP",
+  "validated_scope": [
+    "Python starter tests",
+    "profile catalog"
+  ],
+  "unvalidated_scope": [
+    "RTL simulation",
+    "fabric synthesis",
+    "vendor ports",
+    "host integration",
+    "ASIC signoff",
+    "silicon"
+  ]
+}

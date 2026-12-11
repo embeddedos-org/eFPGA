@@ -1,0 +1,6 @@
+digraph G {
+    graph [bgcolor="white", rankdir=TB, pad="0.25", nodesep="0.4", ranksep="0.6", labelloc=t, label="Conceptual eFPGA architecture", fontname="DejaVu Sans", fontsize=19];
+    node [shape=box, style="rounded,filled", fillcolor="#F4F6F8", color="#53657A", fontcolor="#183047", fontname="DejaVu Sans", fontsize=11, margin="0.18,0.12"];
+    edge [color="#64748B", fontcolor="#334155", fontname="DejaVu Sans", fontsize=10, arrowsize=0.7];
+    host [label="Host CPU / SoC\nAXI4-Lite / APB / Wishbone",fillcolor="#DDEAFE"]; ctl [label="Configuration controller (planned)\nStage / verify / apply / recover",fillcolor="#FFF0D8"]; iso [label="Isolation + endpoint bridge",fillcolor="#FFF0D8"]; mesh [label="Parameterized tile array\nLUT4 + FF | switch/connection boxes\nOptional BRAM / DSP | directional tracks",fillcolor="#DDF4EC"]; clock [label="Clock / reset / power"]; dbg [label="Status / IRQ / debug"]; rg [label="Resource graph + bit mapping\nExact fabric identity",fillcolor="#E3EAF4"]; host -> ctl; host -> iso; ctl -> mesh [label="configuration"]; iso -> mesh [label="data",dir=both]; clock -> mesh; ctl -> dbg; rg -> ctl [style=dashed,label="identity"]; {rank=same; ctl; iso;} {rank=same; clock; dbg; rg;}
+    }

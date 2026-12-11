@@ -1,0 +1,6 @@
+digraph G {
+    graph [bgcolor="white", rankdir=TB, pad="0.25", nodesep="0.4", ranksep="0.6", labelloc=t, label="One architecture, twelve research profiles", fontname="DejaVu Sans", fontsize=19];
+    node [shape=box, style="rounded,filled", fillcolor="#F4F6F8", color="#53657A", fontcolor="#183047", fontname="DejaVu Sans", fontsize=11, margin="0.18,0.12"];
+    edge [color="#64748B", fontcolor="#334155", fontname="DejaVu Sans", fontsize=10, arrowsize=0.7];
+    base [label="Shared RTL + architecture contracts\nOne generator, compiler and SDK",fillcolor="#E3EAF4"]; S [label="S / 8x8 reference grid\n256 LUT4 target",fillcolor="#DDF4EC"]; M [label="M / 32x32 reference grid\n4096 LUT4 target",fillcolor="#DDEAFE"]; L [label="L / 128x128 reference grid\n65536 LUT4 target",fillcolor="#FFF0D8"]; base->S; base->M; base->L; {rank=same; S; M; L;} Sg [label="G1-S | G2-S\nG3-S | G4-S"]; Mg [label="G1-M | G2-M\nG3-M | G4-M"]; Lg [label="G1-L | G2-L\nG3-L | G4-L"]; S->Sg; M->Mg; L->Lg; gen [label="G1 static | G2 routing/DSP/memory\nG3 partial reconfiguration | G4 multi-fabric/chiplets\nAll research targets; not measured specifications"]; Sg->gen; Mg->gen; Lg->gen;
+    }

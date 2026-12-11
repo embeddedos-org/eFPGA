@@ -1,0 +1,3 @@
+# Configuration controller draft
+
+RESET/ISOLATED -> STAGED -> VERIFIED -> APPLYING -> READY. Isolate outputs while loading; stage complete data with bounded length; verify integrity, signature, fabric identity, revision and policy; apply only after quiesce and authorization. Errors return to isolated state and report reason. Define reset priority, busy semantics, timeout, transaction drain and recovery. Partial reconfiguration requires partition identity and isolation of unaffected regions. The v0.1 RTL demo does not implement these states or authentication; it only loads a truth table locally.

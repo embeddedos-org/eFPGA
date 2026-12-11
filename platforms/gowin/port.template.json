@@ -1,0 +1,11 @@
+{
+  "status": "unvalidated",
+  "vendor": "gowin",
+  "board": null,
+  "part": null,
+  "toolchain": null,
+  "tool_version": null,
+  "constraints": null,
+  "source_commit": null,
+  "test_report": null
+}

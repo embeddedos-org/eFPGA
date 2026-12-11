@@ -1,0 +1,3 @@
+# EFPD demo packet v1 (implemented in Python)
+
+All integers little-endian. Fixed 12 bytes, no padding. Layout: magic `EFPD` (bytes 0..3); version 1 (byte 4); flags (byte 5, bit 0 means registered output, other bits must be zero); LUT4 truth table (bytes 6..7); CRC32 of bytes 0..7 (bytes 8..11). CRC uses Python `zlib.crc32`. Index is the unsigned four-bit LUT input. The host tool validates length, magic, version, flags and CRC. The RTL accepts decoded truth table and output mode via local signals; it does not parse the packet. CRC is not a signature or authenticity check. Do not deploy this format as a production update protocol.

@@ -1,0 +1,6 @@
+digraph G {
+    graph [bgcolor="white", rankdir=TB, pad="0.25", nodesep="0.4", ranksep="0.6", labelloc=t, label="Two independent compilation flows", fontname="DejaVu Sans", fontsize=19];
+    node [shape=box, style="rounded,filled", fillcolor="#F4F6F8", color="#53657A", fontcolor="#183047", fontname="DejaVu Sans", fontsize=11, margin="0.18,0.12"];
+    edge [color="#64748B", fontcolor="#334155", fontname="DejaVu Sans", fontsize=10, arrowsize=0.7];
+    subgraph cluster_m {label="Manufacture the fabric";color="#5477A5";style="rounded"; p [label="Fabric profile"]; r [label="Generator: RTL + resource graph"]; syn [label="ASIC synthesis"]; phy [label="Floorplan / CTS / route"]; sig [label="Signoff and physical views"]; chip [label="Fabric silicon (future)",fillcolor="#DDEAFE"]; p->r->syn->phy->sig->chip;} subgraph cluster_u {label="Program the fabric";color="#39836B";style="rounded"; h [label="User HDL"]; s [label="Logic synthesis / mapping"]; place [label="Pack / place / route"]; tim [label="Timing and legality checks"]; bit [label="Fabric-specific bitstream"]; load [label="Authorized loader (planned)",fillcolor="#DDF4EC"];h->s->place->tim->bit->load;} r -> place [style=dashed,label="shared graph / identity"]; load -> chip [label="configure",constraint=false]; {rank=same;p;h;} {rank=same;chip;load;}
+    }

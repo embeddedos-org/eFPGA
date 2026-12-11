@@ -1,0 +1,65 @@
+{
+  "schema_version": "0.1",
+  "profiles": [
+    {
+      "id": "eFPGA-G1-S",
+      "path": "configs/small/gen1.yaml",
+      "status": "proposed"
+    },
+    {
+      "id": "eFPGA-G2-S",
+      "path": "configs/small/gen2.yaml",
+      "status": "proposed"
+    },
+    {
+      "id": "eFPGA-G3-S",
+      "path": "configs/small/gen3.yaml",
+      "status": "proposed"
+    },
+    {
+      "id": "eFPGA-G4-S",
+      "path": "configs/small/gen4.yaml",
+      "status": "proposed"
+    },
+    {
+      "id": "eFPGA-G1-M",
+      "path": "configs/medium/gen1.yaml",
+      "status": "proposed"
+    },
+    {
+      "id": "eFPGA-G2-M",
+      "path": "configs/medium/gen2.yaml",
+      "status": "proposed"
+    },
+    {
+      "id": "eFPGA-G3-M",
+      "path": "configs/medium/gen3.yaml",
+      "status": "proposed"
+    },
+    {
+      "id": "eFPGA-G4-M",
+      "path": "configs/medium/gen4.yaml",
+      "status": "proposed"
+    },
+    {
+      "id": "eFPGA-G1-L",
+      "path": "configs/large/gen1.yaml",
+      "status": "proposed"
+    },
+    {
+      "id": "eFPGA-G2-L",
+      "path": "configs/large/gen2.yaml",
+      "status": "proposed"
+    },
+    {
+      "id": "eFPGA-G3-L",
+      "path": "configs/large/gen3.yaml",
+      "status": "proposed"
+    },
+    {
+      "id": "eFPGA-G4-L",
+      "path": "configs/large/gen4.yaml",
+      "status": "proposed"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Host interface contract draft
+
+Portable interfaces: configuration request/response, capability read, endpoint data, IRQ status, clock/reset and isolation. Proposed baseline adapter uses a 32-bit little-endian register bus over AXI4-Lite, APB or Wishbone; adapters must preserve byte strobes and error semantics. Stream data uses ready/valid handshakes: payload stable while valid and not ready. Define maximum outstanding operations and backpressure. Optional DMA must be authorized by the host, enforce buffer ranges, and handle IOMMU/access failures. Use synchronizers or async FIFOs for cross-domain transfers; no combinational cross-domain signals. Host-specific mapping is not part of the portable core.

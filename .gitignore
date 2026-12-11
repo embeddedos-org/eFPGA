@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+build/
+output/
+*.vcd
+*.fst
+*.gds
+*.bit
+*.demo
+*.log

@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.1",
+  "status": "example-not-buildable",
+  "dependencies": {
+    "efpga": {
+      "repository": "https://github.com/embeddedos-org/eFPGA",
+      "version": null,
+      "commit": null,
+      "artifact_sha256": null,
+      "graph_sha256": null,
+      "interface_revision": "0.1",
+      "fabric_profile": "eFPGA-G1-S",
+      "integration": "optional"
+    }
+  },
+  "interfaces": {
+    "control": "AXI4-Lite",
+    "data": "stream",
+    "interrupts": "proposed",
+    "dma": "optional",
+    "iommu": "host-dependent"
+  },
+  "configuration": {
+    "authenticated_bitstream": "required-for-production",
+    "isolation": "required-for-production",
+    "recovery": "required-for-production"
+  }
+}
