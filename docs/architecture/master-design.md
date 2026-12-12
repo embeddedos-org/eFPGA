@@ -37,7 +37,7 @@ Manufacturing: profile -> architecture graph + RTL -> synthesis -> floorplan/pla
 
 ## 7. Integration and independence
 
-EPU consumes an exact released IP package plus interface version, profile ID and hash. EoS uses host driver interfaces and exposes discovery and lifecycle services; eBoot selects authorized boot configuration; eAI consumes accelerator capabilities rather than owning the fabric. EoSim consumes behavioral models. EoStudio consumes tool APIs. The eCAD hardware project owns board designs. Third-party hosts need only the same published contracts, not EPU or EoS.
+EPU consumes an exact released IP package plus interface version, profile ID and hash. EoS uses host driver interfaces and exposes discovery and lifecycle services; eBoot selects authorized boot configuration; eAI consumes accelerator capabilities rather than owning the fabric. EoSim consumes behavioral models. EoStudio consumes tool APIs. The ePhysicalAI-PCB-Hardware-Designs project owns board designs. Third-party hosts need only the same published contracts, not EPU or EoS.
 
 ## 8. Physical and verification boundaries
 
