@@ -1,7 +1,7 @@
 # Proposed architecture decision record
 
 | ADR | Decision | Alternatives / rationale | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 001 | Separate eFPGA from EPU | Avoid RTL duplication, enable third-party SoC use | Proposed from conversation |
 | 002 | S/M/L profiles, four generations | One generator rather than 12 RTL forks | Proposed |
 | 003 | LUT4 baseline | Simpler truth table and reference tool flow; evaluate LUT6 later | Draft |
