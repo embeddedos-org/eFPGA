@@ -69,7 +69,7 @@ vvp /tmp/efpga_tb    # expected output: "PASS: LUT4 demo tile"
 
 The testbench checks reset, parity through the combinational path, and capture/hold in registered mode. The repository's own [validation report](verification/validation-report.md) records that the RTL simulation had not been run when the package was created.
 
-A GitHub Actions workflow (`.github/workflows/validate.yml`) runs the validator and the Python unit tests on push and pull request. It does not run the RTL testbench.
+A GitHub Actions workflow (`.github/workflows/validate.yml`) runs the validator and the Python unit tests on push and pull request. A second job, `rtl`, installs Icarus Verilog and runs the LUT4 demo tile testbench; it passes only when the output contains `PASS: LUT4 demo tile`.
 
 ## Repository layout
 
