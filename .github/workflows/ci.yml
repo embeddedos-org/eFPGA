@@ -19,8 +19,8 @@ name: Starter validation
 # to a branch with an open pull request ran every check twice. Tag pushes
 # still run, as they did before.
 #
-# No workflow-level `permissions`: validate.yml had none, so its job keeps the
-# organization's default GITHUB_TOKEN permissions.
+# Each job sets its own least-privilege `permissions`. The organization
+# default for this repository is `write`; none of these jobs need it.
 on:
   push:
     branches: [master]
@@ -62,6 +62,10 @@ jobs:
   python:
     needs: approval
     if: needs.approval.outputs.approved == 'true'
+    # Checkout and tests only; the inherited org default is `write`, which
+    # this job does not need.
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -76,6 +80,10 @@ jobs:
   rtl:
     needs: approval
     if: needs.approval.outputs.approved == 'true'
+    # Checkout and tests only; the inherited org default is `write`, which
+    # this job does not need.
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
