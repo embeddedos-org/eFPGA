@@ -2,6 +2,8 @@ import copy
 import importlib.util
 import json
 import struct
+import subprocess
+import sys
 import unittest
 import zlib
 from pathlib import Path
@@ -52,6 +54,12 @@ class PacketTests(unittest.TestCase):
         header=struct.pack('<4sBBH',b'EFPD',1,2,0)
         p=header+struct.pack('<I',zlib.crc32(header)&0xffffffff)
         with self.assertRaises(ValueError): m.unpack_demo(p)
+    def test_non_integer_lut_message(self):
+        for bad in ('zz','0x','1.5',''):
+            r=subprocess.run([sys.executable,str(ROOT/'tools/cli/efpga.py'),'pack','--lut',bad,'--output','unused.demo'],capture_output=True,text=True)
+            self.assertEqual(r.returncode,2)
+            self.assertIn(f"argument --lut: expected an integer such as 0x6996, got {bad!r}",r.stderr)
+            self.assertNotIn('lambda',r.stderr)
     def test_bad_range(self):
         for v in (-1,65536,True):
             with self.assertRaises(ValueError): m.pack_demo(v)

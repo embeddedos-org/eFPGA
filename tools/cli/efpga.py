@@ -82,13 +82,20 @@ def unpack_demo(data):
     require(crc==(zlib.crc32(data[:8])&0xffffffff),'CRC mismatch')
     return {'format':'EFPD-demo-v1','lut':f'0x{lut:04x}','registered':bool(flags),'crc32':f'{crc:08x}','authenticity':'not authenticated'}
 
+def lut_arg(value):
+    """Parse --lut in any Python integer syntax; range is checked by pack_demo."""
+    try:
+        return int(value,0)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f'expected an integer such as 0x6996, got {value!r}') from None
+
 def main():
     """Run the command line; return 0 on success, 1 on a validation, packet or file error."""
     parser=argparse.ArgumentParser(description=__doc__)
     sub=parser.add_subparsers(dest='command',required=True)
     sub.add_parser('validate',help='validate official profile catalog')
     p=sub.add_parser('pack',help='create an educational LUT packet, not a production bitstream')
-    p.add_argument('--lut',required=True,type=lambda v:int(v,0));p.add_argument('--registered',action='store_true');p.add_argument('--output',required=True,type=Path)
+    p.add_argument('--lut',required=True,type=lut_arg);p.add_argument('--registered',action='store_true');p.add_argument('--output',required=True,type=Path)
     p=sub.add_parser('inspect',help='inspect a demo packet');p.add_argument('path',type=Path)
     args=parser.parse_args()
     try:

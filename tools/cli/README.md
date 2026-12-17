@@ -56,7 +56,7 @@ $ python3 tools/cli/efpga.py inspect build/r.demo
 | --- | --- | --- |
 | 0 | Success | Result on stdout |
 | 1 | Invalid profile or catalog, out-of-range `--lut`, invalid packet, or a file that cannot be read or written | `error: <reason>` on stderr, for example `error: LUT must fit 16 bits` or `error: CRC mismatch` |
-| 2 | Bad command line: missing command or option, or a `--lut` value that is not an integer | argparse usage message on stderr. A non-integer `--lut` is reported as `invalid <lambda> value` |
+| 2 | Bad command line: missing command or option, or a `--lut` value that is not an integer | argparse usage message on stderr. A non-integer `--lut` is reported as `argument --lut: expected an integer such as 0x6996, got 'zz'` |
 
 ## Python use
 
