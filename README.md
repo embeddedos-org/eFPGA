@@ -16,7 +16,7 @@ Version: `0.1.0-draft` (2026-12-11), the only release recorded in [CHANGELOG.md]
 | 12 configuration profiles (S/M/L x G1–G4) | Proposed targets, checked by the validator | `configs/` |
 | LUT4 primitive and one demo tile | Demo RTL (one LUT4, optional registered output, local config load) | `rtl/primitives/lut/`, `rtl/tiles/` |
 | Profile validator and demo packet tool | Working, standard-library Python | `tools/cli/efpga.py` |
-| Unit tests | 13 Python tests; 1 SystemVerilog testbench | `tests/`, `verification/unit/` |
+| Unit tests | 14 Python tests; 1 SystemVerilog testbench | `tests/`, `verification/unit/` |
 | Routing fabric, fabric generator, user compiler, real bitstream | Planned, not implemented | `ROADMAP.md` |
 | Vendor FPGA ports, ASIC flows, host integrations (EPU, eos, EoSim, ...) | Planned, not implemented or tested | `platforms/`, `physical-design/`, `integrations/` |
 
@@ -49,7 +49,7 @@ Requirements: Python 3.9+ (standard library only). Run from the repository root.
 
 ```sh
 python3 tools/cli/efpga.py validate                  # prints "Validated 12 proposed profiles"
-python3 -m unittest discover -s tests -v            # 13 tests
+python3 -m unittest discover -s tests -v            # 14 tests
 python3 tools/cli/efpga.py pack --lut 0x6996 --output /tmp/lut.demo   # 4-input parity function
 python3 tools/cli/efpga.py inspect /tmp/lut.demo
 ```
