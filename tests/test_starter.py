@@ -30,6 +30,11 @@ class ProfileTests(unittest.TestCase):
     def test_target_list(self):
         self.p['host_interfaces_target']=['bad']
         with self.assertRaises(ValueError): m.validate_profile(self.p)
+    def test_duplicate_key(self):
+        text=(ROOT/'configs/small/gen1.yaml').read_text().replace('"rows": 8,','"rows": 999, "rows": 8,')
+        with self.assertRaises(ValueError): m.load_json(text)
+        with self.assertRaises(ValueError): m.load_json('{"a": {"b": 1, "b": 2}}')
+        self.assertEqual(m.load_json('{"a": [{"b": 1}, {"b": 2}]}'),{'a':[{'b':1},{'b':2}]})
     def test_epu_roadmap(self):
         rows=json.loads((ROOT/'releases/compatibility/epu-targets.json').read_text())['generations']
         self.assertEqual([(r['core'],r['pro'],r['max']) for r in rows],[(32,128,256),(64,256,384),(128,512,768),(256,1024,1536)])

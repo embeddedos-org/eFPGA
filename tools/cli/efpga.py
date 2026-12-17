@@ -25,6 +25,17 @@ def unique_strings(value, name):
     require(isinstance(value, list) and all(isinstance(s, str) and s for s in value), f'{name}: expected list of strings')
     require(len(set(value)) == len(value), f'{name}: duplicate entry')
 
+def unique_object(pairs):
+    out={}
+    for k,v in pairs:
+        require(k not in out,f'duplicate JSON key: {k}')
+        out[k]=v
+    return out
+
+def load_json(text):
+    # json.loads keeps the last of repeated keys silently; reject them instead.
+    return json.loads(text,object_pairs_hook=unique_object)
+
 def validate_profile(p):
     keys(p, ['schema_version','product_id','generation','family','status','fabric','routing','resources','research_targets','host_interfaces_target','note'], 'profile')
     require(p['schema_version'] == '0.1' and p['status'] == 'proposed', 'schema/status mismatch')
@@ -49,7 +60,7 @@ def validate_profile(p):
     return p['product_id']
 
 def validate_catalog(root=ROOT):
-    c=json.loads((root/'configs/catalog.json').read_text(encoding='utf-8'))
+    c=load_json((root/'configs/catalog.json').read_text(encoding='utf-8'))
     keys(c,['schema_version','profiles'],'catalog')
     require(c['schema_version']=='0.1' and isinstance(c['profiles'],list),'invalid catalog')
     expected={f'eFPGA-G{g}-{f}': f'configs/{folder}/gen{g}.yaml' for f,folder in FOLDERS.items() for g in range(1,5)}
@@ -58,7 +69,7 @@ def validate_catalog(root=ROOT):
         keys(entry,['id','path','status'],'catalog entry')
         ident=entry['id']; require(isinstance(ident,str) and ident in expected and ident not in seen,'unknown or duplicate ID')
         require(entry['path']==expected[ident] and entry['status']=='proposed','catalog path/status mismatch')
-        data=json.loads((root/entry['path']).read_text(encoding='utf-8'))
+        data=load_json((root/entry['path']).read_text(encoding='utf-8'))
         require(validate_profile(data)==ident,'profile/catalog ID mismatch')
         seen.add(ident)
     require(seen==set(expected),'catalog does not contain all 12 profiles')
