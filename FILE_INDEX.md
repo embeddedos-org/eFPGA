@@ -2,8 +2,9 @@
 
 Generated file list (excluding this index and checksum list).
 
+- `.github/CODEOWNERS`
 - `.github/ISSUE_TEMPLATE/design.md`
-- `.github/workflows/validate.yml`
+- `.github/workflows/ci.yml`
 - `.gitignore`
 - `CHANGELOG.md`
 - `CODE_OF_CONDUCT.md`
