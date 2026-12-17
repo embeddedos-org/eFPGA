@@ -28,7 +28,7 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
   pull_request_review:
-    types: [submitted]
+    types: [submitted, dismissed]
   # Lets a maintainer start CI/CD by hand (gh workflow run ci.yml --ref <branch>).
   workflow_dispatch:
 
@@ -42,7 +42,7 @@ jobs:
   # CI/CD gate: 'true' for every non-pull-request event, and for a pull
   # request with an approving review.
   approval:
-    if: github.event_name != 'pull_request_review' || github.event.review.state == 'approved'
+    if: github.event_name != 'pull_request_review' || github.event.review.state == 'approved' || github.event.action == 'dismissed'
     # The gate reads the pull request's reviews; a called workflow cannot
     # have more permissions than its caller grants.
     permissions:
@@ -70,3 +70,21 @@ jobs:
           python-version: '3.11'
       - run: python3 tools/cli/efpga.py validate
       - run: python3 -m unittest discover -s tests -v
+
+  # Was validate.yml, added there by #7. Runs the LUT4 demo tile testbench;
+  # epu#3 (EFPGA-1) requires eFPGA CI to run an RTL simulation step.
+  rtl:
+    needs: approval
+    if: needs.approval.outputs.approved == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus Verilog
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends iverilog
+      - name: LUT4 demo tile testbench must print PASS
+        run: |
+          iverilog -g2012 -s tb_demo_tile -o efpga_tb rtl/primitives/lut/efpga_lut4.sv rtl/tiles/efpga_demo_tile.sv verification/unit/tb_demo_tile.sv
+          vvp efpga_tb | tee tb.log
+          grep -q "PASS: LUT4 demo tile" tb.log
