@@ -26,6 +26,7 @@ def unique_strings(value, name):
     require(len(set(value)) == len(value), f'{name}: duplicate entry')
 
 def validate_profile(p):
+    """Check one parsed profile dict; return its product ID or raise ValueError."""
     keys(p, ['schema_version','product_id','generation','family','status','fabric','routing','resources','research_targets','host_interfaces_target','note'], 'profile')
     require(p['schema_version'] == '0.1' and p['status'] == 'proposed', 'schema/status mismatch')
     integer(p['generation'], 1, 'generation')
@@ -49,6 +50,7 @@ def validate_profile(p):
     return p['product_id']
 
 def validate_catalog(root=ROOT):
+    """Check configs/catalog.json and every profile it lists; return the sorted IDs or raise ValueError."""
     c=json.loads((root/'configs/catalog.json').read_text(encoding='utf-8'))
     keys(c,['schema_version','profiles'],'catalog')
     require(c['schema_version']=='0.1' and isinstance(c['profiles'],list),'invalid catalog')
@@ -65,12 +67,14 @@ def validate_catalog(root=ROOT):
     return sorted(seen)
 
 def pack_demo(lut, registered=False):
+    """Return a 12-byte EFPD v1 demo packet for a 16-bit LUT4 truth table; raise ValueError on bad input."""
     integer(lut,0,'LUT'); require(lut<=0xffff,'LUT must fit 16 bits')
     require(type(registered) is bool,'registered flag must be boolean')
     header=struct.pack('<4sBBH',MAGIC,1,int(registered),lut)
     return header+struct.pack('<I',zlib.crc32(header)&0xffffffff)
 
 def unpack_demo(data):
+    """Decode and check a 12-byte EFPD v1 demo packet; return its fields as a dict or raise ValueError."""
     require(len(data)==12,'expected exactly 12 bytes')
     magic,version,flags,lut,crc=struct.unpack('<4sBBHI',data)
     require(magic==MAGIC and version==1,'invalid demo magic/version')
@@ -79,6 +83,7 @@ def unpack_demo(data):
     return {'format':'EFPD-demo-v1','lut':f'0x{lut:04x}','registered':bool(flags),'crc32':f'{crc:08x}','authenticity':'not authenticated'}
 
 def main():
+    """Run the command line; return 0 on success, 1 on a validation, packet or file error."""
     parser=argparse.ArgumentParser(description=__doc__)
     sub=parser.add_subparsers(dest='command',required=True)
     sub.add_parser('validate',help='validate official profile catalog')
