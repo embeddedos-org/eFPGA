@@ -7,7 +7,7 @@ Deliver reusable programmable logic IP, not an EPU processor or a replacement fo
 ## 2. Layer decomposition
 
 | Layer | Owner | Key deliverable |
-|---|---|---|
+| --- | --- | --- |
 | Specification | specs/ | versioned contracts, stable resource IDs |
 | Fabric architecture | configs/, rtl/ | parameterized logic tiles, switch/connection boxes, hard blocks |
 | Architecture generator | tools/fabric-generator/ | deterministic RTL and machine-readable resource graph |

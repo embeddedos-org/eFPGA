@@ -4,7 +4,7 @@ P-02,profile,derived LUT count agrees with grid,tests/test_starter.py,python-tes
 P-03,profile,invalid IDs and fields rejected,tests/test_starter.py,python-test
 B-01,demo packet,encode and decode 12-byte packet,tests/test_starter.py,python-test
 B-02,demo packet,corrupt or truncated packet rejected,tests/test_starter.py,python-test
-R-01,demo RTL,LUT truth table and registered mode,verification/unit/tb_demo_tile.sv,not-executed-here
+R-01,demo RTL,LUT truth table and registered mode,verification/unit/tb_demo_tile.sv; .github/workflows/ci.yml job rtl,rtl-test
 F-01,fabric,generated routing graph agrees with RTL,verification/integration/README.md,planned
 C-01,config,unauthorized configuration rejected,verification/security/README.md,planned
 I-01,host,reset and backpressure conformance,verification/integration/README.md,planned
